@@ -25,7 +25,7 @@ public class Main extends Application {
             scene.getStylesheets().add(css.toExternalForm());
         }
 
-        stage.setTitle("Graph Editor - ENSISA");
+        stage.setTitle("Éditeur de graphes - ENSISA");
         stage.setMinWidth(700);
         stage.setMinHeight(500);
         stage.setScene(scene);

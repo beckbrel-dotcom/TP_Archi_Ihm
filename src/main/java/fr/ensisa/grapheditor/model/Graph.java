@@ -29,15 +29,16 @@ public class Graph {
     }
 
     public void addEdge(Vertex source, Vertex target) {
+
         if (!vertices.contains(source) || !vertices.contains(target)) {
             throw new IllegalArgumentException(
-                    "Both vertices must belong to the graph"
+                    "Les deux sommets doivent appartenir au graphe."
             );
         }
 
         boolean exists = edges.stream().anyMatch(edge ->
-                (edge.getSource() == source && edge.getTarget() == target) ||
-                (edge.getSource() == target && edge.getTarget() == source)
+                (edge.getSource() == source && edge.getTarget() == target)
+                || (edge.getSource() == target && edge.getTarget() == source)
         );
 
         if (!exists) {
@@ -46,10 +47,10 @@ public class Graph {
     }
 
     public ObservableList<Vertex> getVertices() {
-        return FXCollections.unmodifiableObservableList(vertices);
+        return vertices;
     }
 
     public ObservableList<Edge> getEdges() {
-        return FXCollections.unmodifiableObservableList(edges);
+        return edges;
     }
 }
